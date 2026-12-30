@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NursingPress — UG, PG & PhD Nursing Library</title>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9967996328959703"
+    crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --teal: #008080;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy), #0f2440);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    header h1 { margin: 0; font-size: 1.4rem; cursor: pointer; }
+    header span { font-size: 0.85rem; color: #cbd5e1; }
+    .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
+    .ad-box {
+      text-align: center;
+      margin: 1rem 0;
+      min-height: 60px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 1.25rem;
+      border-top: 4px solid var(--teal);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.1); }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--teal);
+      background: #e6f4f4;
+      padding: 0.2rem 0.55rem;
+      border-radius: 99px;
+      margin-bottom: 0.5rem;
+    }
+    .card h2 { margin: 0.2rem 0 0.5rem; font-size: 1.1rem; color: var(--navy); }
+    .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+    #reader {
+      display: none;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      position: relative;
+      overflow: hidden;
+      /* Copy protection */
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    #reader::before {
+      content: "NursingPress • Online Study Only";
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: rgba(27, 54, 93, 0.05);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .back-btn {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    #reader h2 { color: var(--navy); margin-top: 0; }
+    #reader h3 { color: var(--teal); border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem; }
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--navy);
+      color: #fff;
+      padding: 0.65rem 1.2rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #toast.show { opacity: 1; }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid #e2e8f0;
+      margin-top: 2rem;
+    }
+    @media print { body { display: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1 onclick="showHome()">NursingPress</h1>
+      <span>UG, PG & PhD Nursing Books, Case Studies & Academic Resources</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Topic List -->
+    <div id="home">
+      <div class="grid" id="topics-grid"></div>
+    </div>
+
+    <!-- Locked Reader -->
+    <div id="reader">
+      <button class="back-btn" onclick="showHome()">← Back to All Topics</button>
+      <div id="reader-meta" class="badge"></div>
+      <h2 id="reader-title"></h2>
+      <div id="reader-content"></div>
+    </div>
+  </div>
+
+  <div id="toast">Copying and downloading are restricted for online study.</div>
+
+  <footer>
+    <p>© 2026 NursingPress • For Educational Purposes Only</p>
+    <p>About • Contact • Privacy Policy • Disclaimer</p>
+  </footer>
+
+  <script src="topics.js"></script>
+  <script>
+    const grid = document.getElementById("topics-grid");
+    const home = document.getElementById("home");
+    const reader = document.getElementById("reader");
+    const toast = document.getElementById("toast");
+
+    function showToast() {
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    // Load topics as clickable cards
+    NURSING_TOPICS.forEach((t, idx) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <span class="badge">${t.category} • ${t.date}</span>
+        <h2>${t.title}</h2>
+        <p>${t.summary}</p>
+      `;
+      card.onclick = () => openTopic(idx);
+      grid.appendChild(card);
+    });
+
+    function openTopic(idx) {
+      const t = NURSING_TOPICS[idx];
+      document.getElementById("reader-meta").textContent = `${t.category} • ${t.date}`;
+      document.getElementById("reader-title").textContent = t.title;
+      document.getElementById("reader-content").innerHTML = t.content;
+      home.style.display = "none";
+      reader.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showHome() {
+      reader.style.display = "none";
+      home.style.display = "block";
+    }
+
+    // Block right-click & copy shortcuts inside reader
+    reader.addEventListener("contextmenu", e => { e.preventDefault(); showToast(); });
+    reader.addEventListener("copy", e => { e.preventDefault(); showToast(); });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && ["c", "p", "s", "u"].includes(e.key.toLowerCase())) {
+        if (reader.style.display === "block") {
+          e.preventDefault();
+          showToast();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
