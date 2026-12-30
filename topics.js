@@ -530,4 +530,3 @@ const NURSING_TOPICS = [
   }
   */
 ];
-```[cite: 1, 9]
