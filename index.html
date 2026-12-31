@@ -10,6 +10,7 @@
   <style>
     :root {
       --navy: #1b365d;
+      --navy-dark: #0f2440;
       --teal: #008080;
       --bg: #f4f7fa;
       --card: #ffffff;
@@ -24,24 +25,82 @@
       color: var(--text);
       line-height: 1.65;
     }
+
+    /* Header & Logo */
     header {
-      background: linear-gradient(135deg, var(--navy), #0f2440);
+      background: linear-gradient(135deg, var(--navy), var(--navy-dark));
       color: #fff;
-      padding: 1.25rem 1.5rem;
+      padding: 0.9rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .nav-wrap {
+      max-width: 960px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 1rem;
     }
-    header h1 { margin: 0; font-size: 1.4rem; cursor: pointer; }
-    header span { font-size: 0.85rem; color: #cbd5e1; }
-    .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; }
-    .ad-box {
-      text-align: center;
-      margin: 1rem 0;
-      min-height: 60px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: #fff;
     }
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.15;
+      letter-spacing: 0.3px;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      font-weight: 400;
+    }
+
+    /* Menu Buttons */
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-size: 1.3rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    nav {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    nav button {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    nav button:hover, nav button.active {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container { max-width: 960px; margin: 1.5rem auto; padding: 0 1rem; min-height: 68vh; }
+
+    /* Home Topic Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -69,7 +128,9 @@
     }
     .card h2 { margin: 0.2rem 0 0.5rem; font-size: 1.1rem; color: var(--navy); }
     .card p { margin: 0; font-size: 0.9rem; color: var(--muted); }
-    #reader {
+
+    /* Locked Reader View */
+    #reader, #profile-page {
       display: none;
       background: var(--card);
       border-radius: 10px;
@@ -77,7 +138,8 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.08);
       position: relative;
       overflow: hidden;
-      /* Copy protection */
+    }
+    #reader {
       -webkit-user-select: none;
       -moz-user-select: none;
       -ms-user-select: none;
@@ -105,8 +167,35 @@
       margin-bottom: 1rem;
       font-size: 0.9rem;
     }
-    #reader h2 { color: var(--navy); margin-top: 0; }
-    #reader h3 { color: var(--teal); border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem; }
+    #reader h2, #profile-page h2 { color: var(--navy); margin-top: 0; }
+    #reader h3, #profile-page h3 { color: var(--teal); border-bottom: 1px solid #e2e8f0; padding-bottom: 0.25rem; }
+
+    /* Profile Page Card */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal), var(--navy));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .profile-info h2 { margin: 0 0 0.2rem; font-size: 1.5rem; }
+    .profile-info p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
     #toast {
       position: fixed;
       bottom: 20px;
@@ -122,6 +211,7 @@
       transition: opacity 0.25s ease;
     }
     #toast.show { opacity: 1; }
+
     footer {
       text-align: center;
       padding: 1.5rem 1rem;
@@ -130,29 +220,105 @@
       border-top: 1px solid #e2e8f0;
       margin-top: 2rem;
     }
+    footer a {
+      color: var(--navy);
+      text-decoration: none;
+      cursor: pointer;
+      margin: 0 0.4rem;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    /* Mobile Responsive Menu */
+    @media (max-width: 680px) {
+      .menu-toggle { display: block; }
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 0.75rem;
+      }
+      nav.open { display: flex; }
+      .nav-wrap { flex-wrap: wrap; }
+      nav button { width: 100%; text-align: left; }
+    }
     @media print { body { display: none !important; } }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h1 onclick="showHome()">NursingPress</h1>
-      <span>UG, PG & PhD Nursing Books, Case Studies & Academic Resources</span>
+    <div class="nav-wrap">
+      <!-- NursingPress Inline SVG Logo -->
+      <div class="brand" onclick="showPage('home')">
+        <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="NursingPress Logo">
+          <rect width="64" height="64" rx="14" fill="#008080"/>
+          <!-- Open Book -->
+          <path d="M12 20C12 18.5 13.5 17 15.5 17H28C30.2 17 32 18.8 32 21V47C32 45.2 30.2 44 28 44H15.5C13.5 44 12 42.5 12 41V20Z" fill="#FFFFFF"/>
+          <path d="M52 20C52 18.5 50.5 17 48.5 17H36C33.8 17 32 18.8 32 21V47C32 45.2 33.8 44 36 44H48.5C50.5 44 52 42.5 52 41V20Z" fill="#E6F4F4"/>
+          <!-- Medical Cross -->
+          <rect x="29.5" y="25" width="5" height="13" rx="1" fill="#1B365D"/>
+          <rect x="25.5" y="29" width="13" height="5" rx="1" fill="#1B365D"/>
+        </svg>
+        <div class="brand-text">
+          <h1>NursingPress</h1>
+          <span>UG, PG &amp; PhD Nursing Academic Library</span>
+        </div>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">☰</button>
+
+      <!-- Navigation Menu -->
+      <nav id="main-nav">
+        <button id="btn-home" class="active" onclick="showPage('home')">Home</button>
+        <button id="btn-cases" onclick="showPage('home')">Case Studies</button>
+        <button id="btn-profile" onclick="showPage('profile')">Profile / About</button>
+      </nav>
     </div>
   </header>
 
   <div class="container">
-    <!-- Topic List -->
+    <!-- Home / Topic List -->
     <div id="home">
       <div class="grid" id="topics-grid"></div>
     </div>
 
     <!-- Locked Reader -->
     <div id="reader">
-      <button class="back-btn" onclick="showHome()">← Back to All Topics</button>
+      <button class="back-btn" onclick="showPage('home')">← Back to All Topics</button>
       <div id="reader-meta" class="badge"></div>
       <h2 id="reader-title"></h2>
       <div id="reader-content"></div>
+    </div>
+
+    <!-- Profile / About Page -->
+    <div id="profile-page">
+      <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+      <div class="profile-header">
+        <div class="avatar">NP</div>
+        <div class="profile-info">
+          <h2>NursingPress Editorial Team</h2>
+          <p>Academic Nursing Resources • B.Sc., M.Sc. &amp; Ph.D. Nursing</p>
+        </div>
+      </div>
+
+      <h3>About NursingPress</h3>
+      <p>
+        <strong>NursingPress</strong> is an independent academic platform dedicated to providing structured, evidence-based nursing case studies, care plans, pathophysiology flowcharts, and clinical learning guides for undergraduate, postgraduate, and doctoral nursing students.
+      </p>
+
+      <h3>Author &amp; Editor Profile</h3>
+      <p>
+        <strong>Founder / Editor:</strong> <em>(Replace with your wife's name, e.g., Mrs. ABC, M.Sc. Nursing)</em><br />
+        <strong>Specialization:</strong> <em>(e.g., Medical-Surgical Nursing / Community Health / OBG)</em><br />
+        <strong>Experience:</strong> <em>(e.g., Nursing Faculty &amp; Academic Author)</em>
+      </p>
+
+      <h3>Contact &amp; Disclaimer</h3>
+      <p>
+        <strong>Email:</strong> <em>your-email@example.com</em> (Replace with your contact email)<br />
+        <strong>Educational Disclaimer:</strong> All case studies published on NursingPress are fictionalized or anonymized samples created strictly for academic and teaching purposes.
+      </p>
     </div>
   </div>
 
@@ -160,7 +326,12 @@
 
   <footer>
     <p>© 2026 NursingPress • For Educational Purposes Only</p>
-    <p>About • Contact • Privacy Policy • Disclaimer</p>
+    <p>
+      <a onclick="showPage('home')">Home</a> •
+      <a onclick="showPage('profile')">About &amp; Profile</a> •
+      <a onclick="showPage('profile')">Contact</a> •
+      <a onclick="showPage('profile')">Disclaimer</a>
+    </p>
   </footer>
 
   <script src="topics.js"></script>
@@ -168,11 +339,39 @@
     const grid = document.getElementById("topics-grid");
     const home = document.getElementById("home");
     const reader = document.getElementById("reader");
+    const profilePage = document.getElementById("profile-page");
+    const mainNav = document.getElementById("main-nav");
     const toast = document.getElementById("toast");
 
     function showToast() {
       toast.classList.add("show");
       setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function toggleMenu() {
+      mainNav.classList.toggle("open");
+    }
+
+    function setActiveNav(btnId) {
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      const active = document.getElementById(btnId);
+      if (active) active.classList.add("active");
+    }
+
+    function showPage(page) {
+      home.style.display = "none";
+      reader.style.display = "none";
+      profilePage.style.display = "none";
+      mainNav.classList.remove("open");
+
+      if (page === "profile") {
+        profilePage.style.display = "block";
+        setActiveNav("btn-profile");
+      } else {
+        home.style.display = "block";
+        setActiveNav("btn-home");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     // Load topics as clickable cards
@@ -194,13 +393,10 @@
       document.getElementById("reader-title").textContent = t.title;
       document.getElementById("reader-content").innerHTML = t.content;
       home.style.display = "none";
+      profilePage.style.display = "none";
       reader.style.display = "block";
+      setActiveNav("btn-cases");
       window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function showHome() {
-      reader.style.display = "none";
-      home.style.display = "block";
     }
 
     // Block right-click & copy shortcuts inside reader
