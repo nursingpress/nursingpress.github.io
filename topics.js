@@ -1,0 +1,1 @@
+const NURSING_TOPICS = [];
