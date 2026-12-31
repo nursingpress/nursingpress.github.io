@@ -76,6 +76,14 @@
       letter-spacing: 0.6px;
       color: var(--gold-light);
     }
+    .brand-text p {
+      margin: 0.25rem 0 0;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--rose-blush);
+      font-weight: 600;
+    }
 
     /* Menu Buttons */
     .menu-toggle {
@@ -114,30 +122,6 @@
     /* Main Container */
     .container { max-width: 1020px; margin: 1.75rem auto; padding: 0 1rem; min-height: 68vh; }
 
-    /* Home Hero (No Center Logo) */
-    .hero {
-      text-align: center;
-      background: linear-gradient(180deg, #FFFFFF 0%, var(--rose-light) 100%);
-      border-radius: 14px;
-      padding: 2rem 1.25rem;
-      margin-bottom: 1.75rem;
-      border: 1px solid #DCE3EE;
-      box-shadow: 0 3px 12px rgba(27, 54, 93, 0.06);
-    }
-    .hero h2 {
-      margin: 0 0 0.35rem;
-      color: var(--navy);
-      font-size: 1.85rem;
-      letter-spacing: 0.4px;
-    }
-    .hero p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
     .section-title {
       color: var(--navy);
       font-size: 1.2rem;
@@ -209,6 +193,14 @@
       color: rgba(27, 54, 93, 0.05);
       pointer-events: none;
       white-space: nowrap;
+    }
+    #reader-content img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0.85rem 0;
+      border-radius: 8px;
+      border: 1px solid var(--rose-blush);
     }
     .back-btn, .cta-btn {
       background: var(--navy);
@@ -345,11 +337,12 @@
 <body>
   <header>
     <div class="nav-wrap">
-      <!-- Top-Left Logo (170px desktop / 96px mobile) -->
+      <!-- Top-Left Logo + Brand + Tagline -->
       <div class="brand" onclick="showPage('home')">
         <img src="logo.png" alt="NursingPress Logo" />
         <div class="brand-text">
           <h1>NursingPress</h1>
+          <p>Inspire • Research • Excel</p>
         </div>
       </div>
 
@@ -373,10 +366,6 @@
   <div class="container">
     <!-- Home / Filtered Topics View -->
     <div id="home">
-      <div class="hero" id="home-hero">
-        <h2>NursingPress</h2>
-        <p>Inspire • Research • Excel</p>
-      </div>
       <h3 class="section-title" id="grid-heading">Latest Nursing Resources</h3>
       <div class="grid" id="topics-grid"></div>
     </div>
@@ -503,9 +492,160 @@
 
   <script src="topics.js"></script>
   <script>
+    const DEFAULT_TOPICS = [
+      {
+        category: "UG Microbiology",
+        date: "Dec 2026",
+        title: "Antigen and Antibody Reaction",
+        summary: "Definition, Y-shaped antibody structure, 5 reaction types, 3 stages, 4-step mechanism, and clinical applications.",
+        content: `
+          <h3>Definition</h3>
+          <p>An antigen-antibody reaction is the specific binding of an antibody to the antigen that triggered its production. The reaction marks the antigen for removal or neutralises it, and it forms the basis of many laboratory tests.</p>
+
+          <h3>Basic Structure</h3>
+          <p>An antibody is shaped like the letter Y. Its two upper arms, called <strong>Fab regions</strong>, each carry a binding site that fits one <strong>epitope</strong> (a small patch on the surface of an antigen). Its lower stem, called the <strong>Fc region</strong>, does not bind the antigen; instead, it links the antibody to the immune system's effector cells and proteins.</p>
+          <img src="02-antigen-antibody-reaction/01-antibody-structure.png" alt="Antibody Structure" />
+
+          <h3>Types of Reaction</h3>
+          <ol>
+            <li><strong>Neutralisation:</strong> Covers the active site of a toxin or virus so it cannot enter cells or cause harm (e.g., tetanus antitoxin).</li>
+            <li><strong>Agglutination:</strong> Links antigens on particles such as RBCs or bacteria, forming visible clumps (e.g., ABO blood grouping).</li>
+            <li><strong>Precipitation:</strong> Links soluble antigens into a large insoluble network that settles out of solution (e.g., ring test).</li>
+            <li><strong>Complement fixation:</strong> Activates complement proteins to damage bacterial or cell membranes (e.g., older syphilis tests).</li>
+            <li><strong>Opsonisation:</strong> Coats the antigen so phagocytes recognise and engulf it more easily (e.g., <em>Streptococcus pneumoniae</em>).</li>
+          </ol>
+          <img src="02-antigen-antibody-reaction/02-types-of-reactions.png" alt="Types of Antigen-Antibody Reactions" />
+
+          <h3>Stages of Reaction</h3>
+          <ul>
+            <li><strong>Stage 1 – Recognition:</strong> Fab meets the matching epitope; quick and reversible (e.g., anti-D recognising Rh-positive RBCs).</li>
+            <li><strong>Stage 2 – Binding and complex formation:</strong> Bond firms up and may grow into a lattice (e.g., Widal test).</li>
+            <li><strong>Stage 3 – Visible or biological effect:</strong> Clumping, precipitation, neutralisation, or complement/phagocyte activation (e.g., incompatible transfusion reaction).</li>
+          </ul>
+          <img src="02-antigen-antibody-reaction/03-stages-of-reaction.png" alt="Stages of Reaction" />
+
+          <h3>Mechanism of Reaction</h3>
+          <img src="02-antigen-antibody-reaction/04-mechanism-diagram.png" alt="Mechanism Diagram" />
+          <ul>
+            <li><strong>Step 1 – Fit:</strong> Fab matches the epitope like a key in a lock for specificity.</li>
+            <li><strong>Step 2 – Hold:</strong> Hydrogen bonds, ionic attractions, van der Waals forces, and hydrophobic interactions hold the complex.</li>
+            <li><strong>Step 3 – Strengthen:</strong> Multiple binding sites increase grip (avidity), making IgM especially effective at clumping.</li>
+            <li><strong>Step 4 – Act:</strong> Exposed Fc signals macrophages via Fc receptors and activates complement (such as C1q).</li>
+          </ul>
+          <img src="02-antigen-antibody-reaction/05-mechanism-steps.png" alt="Mechanism Steps" />
+
+          <h3>Clinical Applications</h3>
+          <ul>
+            <li><strong>Blood grouping and cross-matching:</strong> Prevents transfusion reactions.</li>
+            <li><strong>Diagnosis of infections:</strong> ELISA detects antibodies for HIV or hepatitis viruses.</li>
+            <li><strong>Pregnancy testing:</strong> Detects hCG in urine.</li>
+          </ul>
+        `
+      },
+      {
+        category: "UG Microbiology",
+        date: "Dec 2026",
+        title: "Hypersensitivity Reactions",
+        summary: "Gell and Coombs classification (Types I–IV), sensitisation vs. effector phases, comparison table, revision points, and case studies.",
+        content: `
+          <h3>1. Definition</h3>
+          <p>A hypersensitivity reaction is an exaggerated or inappropriate immune response to a harmless substance or self-tissue, resulting in tissue damage and disease.</p>
+
+          <h3>2. Classification (Gell and Coombs)</h3>
+          <p>Classified into four types based on the immune component causing damage (IgE, IgG/IgM, immune complexes, or T cells) and onset time.</p>
+          <img src="03-hypersensitivity-reactions/01-gell-coombs-classification.png" alt="Gell and Coombs Classification" />
+
+          <h3>3. Phases of the Reaction</h3>
+          <ul>
+            <li><strong>Sensitisation phase:</strong> First allergen exposure; B cells produce IgE that binds mast cells with no symptoms.</li>
+            <li><strong>Effector phase:</strong> Repeat exposure cross-links IgE on mast cells, releasing mediators such as histamine and causing symptoms.</li>
+          </ul>
+          <img src="03-hypersensitivity-reactions/02-phases-of-reaction.png" alt="Phases of Hypersensitivity Reaction" />
+
+          <h3>4. Types of Hypersensitivity</h3>
+          <img src="03-hypersensitivity-reactions/03-type-1-mechanism.png" alt="Type I Hypersensitivity Mechanism" />
+          <ul>
+            <li><strong>Type I (Immediate):</strong> IgE-mediated; minutes onset (e.g., anaphylaxis, allergic rhinitis, allergic asthma).</li>
+            <li><strong>Type II (Cytotoxic):</strong> IgG/IgM-mediated against cell surfaces; hours onset (e.g., ABO transfusion reaction, autoimmune haemolytic anaemia, drug-induced thrombocytopenia).</li>
+            <li><strong>Type III (Immune Complex):</strong> Antigen-antibody complexes deposit in tissues; 3–10 days onset (e.g., serum sickness, post-streptococcal glomerulonephritis, SLE).</li>
+            <li><strong>Type IV (Delayed):</strong> T-lymphocyte and macrophage-mediated; 48–72 hours onset (e.g., contact dermatitis, Mantoux test, organ rejection).</li>
+          </ul>
+          <img src="03-hypersensitivity-reactions/04-onset-timeline.png" alt="Onset Timeline" />
+
+          <h3>5. Comparison of the Four Types</h3>
+          <table border="1" cellpadding="6" cellspacing="0" style="width:100%; border-collapse:collapse;">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Type I</th>
+                <th>Type II</th>
+                <th>Type III</th>
+                <th>Type IV</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Immune component</td>
+                <td>IgE</td>
+                <td>IgG or IgM</td>
+                <td>Immune complexes</td>
+                <td>T cells</td>
+              </tr>
+              <tr>
+                <td>Main mediator</td>
+                <td>Histamine, leukotrienes</td>
+                <td>Complement, phagocytes</td>
+                <td>Complement, neutrophils</td>
+                <td>Cytokines, macrophages</td>
+              </tr>
+              <tr>
+                <td>Target</td>
+                <td>Mast cells, basophils</td>
+                <td>Body's own cells</td>
+                <td>Blood vessels, tissues</td>
+                <td>Tissue cells</td>
+              </tr>
+              <tr>
+                <td>Onset</td>
+                <td>Minutes</td>
+                <td>Hours</td>
+                <td>3 to 10 days</td>
+                <td>48 to 72 hours</td>
+              </tr>
+              <tr>
+                <td>Example</td>
+                <td>Anaphylaxis</td>
+                <td>Transfusion reaction</td>
+                <td>Serum sickness</td>
+                <td>Contact dermatitis</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>6. Key Points for Revision</h3>
+          <ul>
+            <li>Sensitisation has no symptoms; effector phase produces symptoms.</li>
+            <li>Type I is immediate/IgE-mediated; anaphylaxis is a medical emergency requiring immediate adrenaline.</li>
+            <li>Type II targets cell surfaces; Type III involves immune complexes; Type IV is T-cell mediated.</li>
+          </ul>
+
+          <h3>7. Case-Based Learning</h3>
+          <ul>
+            <li><strong>Case 1 (Penicillin):</strong> Type I anaphylaxis — give adrenaline immediately, maintain airway, then antihistamines/corticosteroids as ordered.</li>
+            <li><strong>Case 2 (ABO mismatch):</strong> Type II transfusion reaction — stop transfusion immediately, notify doctor, monitor for kidney damage.</li>
+            <li><strong>Case 3 (Horse serum antitoxin):</strong> Type III serum sickness — delayed due to time required for immune complex formation and deposition.</li>
+            <li><strong>Case 4 (Nickel watch rash):</strong> Type IV contact dermatitis — prevent by avoiding nickel and using protective gloves.</li>
+          </ul>
+        `
+      }
+    ];
+
+    const ALL_TOPICS = (typeof NURSING_TOPICS !== "undefined" && Array.isArray(NURSING_TOPICS))
+      ? [...NURSING_TOPICS, ...DEFAULT_TOPICS]
+      : DEFAULT_TOPICS;
+
     const grid = document.getElementById("topics-grid");
     const home = document.getElementById("home");
-    const homeHero = document.getElementById("home-hero");
     const gridHeading = document.getElementById("grid-heading");
     const reader = document.getElementById("reader");
     const booksPage = document.getElementById("books-page");
@@ -532,8 +672,7 @@
 
     function renderTopics(filter) {
       grid.innerHTML = "";
-      const list = (typeof NURSING_TOPICS !== "undefined") ? NURSING_TOPICS : [];
-      const filtered = list.map((t, idx) => ({ t, idx })).filter(({ t }) => {
+      const filtered = ALL_TOPICS.map((t, idx) => ({ t, idx })).filter(({ t }) => {
         const cat = (t.category || "").toLowerCase();
         if (filter === "ug") return cat.includes("ug") || cat.includes("b.sc") || cat.includes("bsc");
         if (filter === "pg") return cat.includes("pg") || cat.includes("m.sc") || cat.includes("msc");
@@ -583,22 +722,18 @@
       } else {
         home.style.display = "block";
         if (page === "ug") {
-          homeHero.style.display = "none";
           gridHeading.textContent = "UG Nursing Resources";
           setActiveNav("btn-ug");
           renderTopics("ug");
         } else if (page === "pg") {
-          homeHero.style.display = "none";
           gridHeading.textContent = "PG Nursing Resources";
           setActiveNav("btn-pg");
           renderTopics("pg");
         } else if (page === "cases") {
-          homeHero.style.display = "none";
           gridHeading.textContent = "Case Studies";
           setActiveNav("btn-cases");
           renderTopics("cases");
         } else {
-          homeHero.style.display = "block";
           gridHeading.textContent = "Latest Nursing Resources";
           setActiveNav("btn-home");
           renderTopics("all");
@@ -608,7 +743,7 @@
     }
 
     function openTopic(idx) {
-      const t = NURSING_TOPICS[idx];
+      const t = ALL_TOPICS[idx];
       document.getElementById("reader-meta").textContent = `${t.category} • ${t.date}`;
       document.getElementById("reader-title").textContent = t.title;
       document.getElementById("reader-content").innerHTML = t.content;
