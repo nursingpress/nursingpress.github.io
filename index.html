@@ -304,3 +304,334 @@
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
+    #toast.show { opacity: 1; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 2px solid var(--lavender);
+      margin-top: 2.5rem;
+      background: #fff;
+    }
+    footer a {
+      color: var(--plum);
+      text-decoration: none;
+      cursor: pointer;
+      margin: 0 0.4rem;
+      font-weight: 500;
+    }
+    footer a:hover { color: var(--gold); text-decoration: underline; }
+
+    /* Mobile Responsive Menu */
+    @media (max-width: 780px) {
+      .menu-toggle { display: block; }
+      nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 0.75rem;
+      }
+      nav.open { display: flex; }
+      .nav-wrap { flex-wrap: wrap; }
+      nav button { width: 100%; text-align: left; }
+    }
+    @media print { body { display: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <!-- Header Logo & Brand -->
+      <div class="brand" onclick="showPage('home')">
+        <img src="logo.png" alt="NursingPress Logo" />
+        <div class="brand-text">
+          <h1>NursingPress</h1>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu">☰</button>
+
+      <!-- Navigation Menu -->
+      <nav id="main-nav">
+        <button id="btn-home" class="active" onclick="showPage('home')">Home</button>
+        <button id="btn-ug" onclick="showPage('ug')">UG</button>
+        <button id="btn-pg" onclick="showPage('pg')">PG</button>
+        <button id="btn-cases" onclick="showPage('cases')">Case Studies</button>
+        <button id="btn-books" onclick="showPage('books')">Books</button>
+        <button id="btn-about" onclick="showPage('about')">About Me</button>
+        <button id="btn-privacy" onclick="showPage('privacy')">Privacy Policy</button>
+        <button id="btn-disclaimer" onclick="showPage('disclaimer')">Disclaimer</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Home / Filtered Topics View -->
+    <div id="home">
+      <div class="hero" id="home-hero">
+        <img src="logo.png" alt="NursingPress Emblem" onclick="showPage('home')" />
+        <h2>NursingPress</h2>
+        <p>Inspire • Research • Excel</p>
+      </div>
+      <h3 class="section-title" id="grid-heading">Latest Nursing Resources</h3>
+      <div class="grid" id="topics-grid"></div>
+    </div>
+
+    <!-- Locked Reader -->
+    <div id="reader" class="page-box">
+      <button class="back-btn" onclick="showPage('home')">← Back to Resources</button>
+      <div id="reader-meta" class="badge"></div>
+      <h2 id="reader-title"></h2>
+      <div id="reader-content"></div>
+    </div>
+
+    <!-- Books / Store Page -->
+    <div id="books-page" class="page-box">
+      <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+      <h2>Books &amp; Publications</h2>
+      <p>Explore published academic textbooks designed to support nursing students, educators, and researchers.</p>
+
+      <div class="book-card">
+        <img src="book-cover.png" alt="Nursing Research and Statistics Book Cover" class="book-cover" />
+        <div class="book-details">
+          <h3>Nursing Research and Statistics</h3>
+          <p style="margin-top:0; color:var(--muted); font-size:0.9rem;">
+            <strong>Author:</strong> Mrs. V. Sivaranjeni, M.Sc. (N), MBA &nbsp;|&nbsp;
+            <strong>Publisher:</strong> Notion Press Media Pvt. Ltd.
+          </p>
+          <p>
+            A structured, student-friendly academic textbook covering core concepts of nursing research methodology, research design, sampling techniques, data collection tools, and biostatistics—tailored for undergraduate and postgraduate nursing learners.
+          </p>
+          <a href="https://notionpress.com/in/read/nursing-research-and-statistics" target="_blank" rel="noopener noreferrer" class="cta-btn gold">
+            Buy on Notion Press →
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Me / Profile Page -->
+    <div id="about-page" class="page-box">
+      <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+      <div class="profile-header">
+        <div class="avatar">VS</div>
+        <div class="profile-info">
+          <h2>Mrs. V. Sivaranjeni</h2>
+          <p>B.Sc. (N), M.Sc. (N) – Medical Surgical Nursing, MBA • Assistant Professor</p>
+          <p style="font-size:0.88rem; margin-top:4px;">
+            Indirani College of Nursing, Puducherry &nbsp;|&nbsp;
+            <a href="https://orcid.org/0009-0008-0516-0149" target="_blank" rel="noopener noreferrer" style="color:var(--plum); text-decoration:none; font-weight:600;">ORCID: 0009-0008-0516-0149</a>
+          </p>
+        </div>
+      </div>
+
+      <h3>About NursingPress</h3>
+      <p>
+        <strong>NursingPress</strong> is an academic nursing platform dedicated to providing structured, evidence-based case studies, nursing care plans, pathophysiology flowcharts, and clinical learning guides for nursing students and educators.
+      </p>
+
+      <h3>Professional Experience</h3>
+      <ul>
+        <li><strong>Assistant Professor</strong> — Indirani College of Nursing, Puducherry (Nov 2025 – Present)</li>
+        <li><strong>Lecturer</strong> — Bhaarath College of Nursing, BIHER, Chennai (Jan 2023 – Oct 2025)</li>
+        <li><strong>Nursing Officer</strong> — Government of Pondicherry (Jun 2021 – Nov 2022)</li>
+        <li><strong>Staff Nurse (School Health Nurse)</strong> — Jawahar Navodaya Vidyalaya, Puducherry (Apr 2020 – Jun 2020)</li>
+        <li><strong>Staff Nurse</strong> — Pondicherry Institute of Medical Sciences (PIMS), Puducherry (Oct 2016 – Sep 2018)</li>
+      </ul>
+
+      <h3>Educational Qualifications</h3>
+      <ul>
+        <li><strong>M.Sc. Nursing (Medical Surgical Nursing)</strong> — PIMS, Pondicherry University (2020, 80%)</li>
+        <li><strong>MBA (General)</strong> — Pondicherry University (2019, 70%)</li>
+        <li><strong>B.Sc. Nursing</strong> — Sri Manakula Vinayagar College of Nursing, Pondicherry University (2016, 76%)</li>
+      </ul>
+
+      <h3>Areas of Interest &amp; Academic Highlights</h3>
+      <ul>
+        <li><strong>Specializations:</strong> Critical Care Nursing, Medical Surgical Nursing, Nursing Foundation, Research &amp; Statistics</li>
+        <li><strong>Published Book:</strong> <em>Nursing Research and Statistics</em> (1st Edition, Notion Press Media Pvt. Ltd.)</li>
+        <li><strong>Scholastic Honors:</strong> II Rank in M.Sc. Nursing I Year (I Rank in Nursing Research &amp; Statistics), Best Academic Performance Award (PG)</li>
+        <li><strong>Research:</strong> Multiple peer-reviewed publications in national and international nursing journals, book chapter contributions, and TOT in Simulation-Based Education (INC)</li>
+      </ul>
+
+      <h3>Contact</h3>
+      <p><strong>Email:</strong> <a href="mailto:sivaranjenia@gmail.com" style="color:var(--plum); text-decoration:none;">sivaranjenia@gmail.com</a></p>
+    </div>
+
+    <!-- Privacy Policy Page -->
+    <div id="privacy-page" class="page-box">
+      <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+      <h2>Privacy Policy</h2>
+      <p><em>Last updated: December 2026</em></p>
+      <p>At <strong>NursingPress</strong>, we respect your privacy. This website does not require user registration or collect personal information directly.</p>
+      <h3>Cookies &amp; Third-Party Advertising</h3>
+      <p>We use <strong>Google AdSense</strong> to serve advertisements. Google and its partners may use cookies (including the DoubleClick cookie) to serve ads based on your prior visits to this or other websites. You may opt out of personalized advertising by visiting Google's Ads Settings.</p>
+      <h3>External Links</h3>
+      <p>Our site contains links to external websites (such as Notion Press and ORCID). We are not responsible for the privacy practices or content of those external sites.</p>
+      <h3>Contact</h3>
+      <p>If you have any questions about this Privacy Policy, please contact: <a href="mailto:sivaranjenia@gmail.com" style="color:var(--plum);">sivaranjenia@gmail.com</a></p>
+    </div>
+
+    <!-- Disclaimer Page -->
+    <div id="disclaimer-page" class="page-box">
+      <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
+      <h2>Educational Disclaimer</h2>
+      <p>All content published on <strong>NursingPress</strong>—including notes, care plans, flowcharts, and case studies—is provided strictly for educational, academic, and teaching purposes.</p>
+      <ul>
+        <li>Case studies on this platform are fictionalized or anonymized samples and do not represent real patient records.</li>
+        <li>Content on this website is not a substitute for professional medical advice, diagnosis, treatment, or institutional clinical protocols.</li>
+        <li>Original study materials are protected for online reading; unauthorized copying, redistribution, or commercial reproduction is prohibited.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="toast">Copying and downloading are restricted for online study.</div>
+
+  <footer>
+    <p>© 2026 NursingPress • Inspire • Research • Excel</p>
+    <p>
+      <a onclick="showPage('home')">Home</a> •
+      <a onclick="showPage('books')">Books</a> •
+      <a onclick="showPage('about')">About Me</a> •
+      <a onclick="showPage('privacy')">Privacy Policy</a> •
+      <a onclick="showPage('disclaimer')">Disclaimer</a>
+    </p>
+  </footer>
+
+  <script src="topics.js"></script>
+  <script>
+    const grid = document.getElementById("topics-grid");
+    const home = document.getElementById("home");
+    const homeHero = document.getElementById("home-hero");
+    const gridHeading = document.getElementById("grid-heading");
+    const reader = document.getElementById("reader");
+    const booksPage = document.getElementById("books-page");
+    const aboutPage = document.getElementById("about-page");
+    const privacyPage = document.getElementById("privacy-page");
+    const disclaimerPage = document.getElementById("disclaimer-page");
+    const mainNav = document.getElementById("main-nav");
+    const toast = document.getElementById("toast");
+
+    function showToast() {
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function toggleMenu() {
+      mainNav.classList.toggle("open");
+    }
+
+    function setActiveNav(btnId) {
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      const active = document.getElementById(btnId);
+      if (active) active.classList.add("active");
+    }
+
+    function renderTopics(filter) {
+      grid.innerHTML = "";
+      const list = (typeof NURSING_TOPICS !== "undefined") ? NURSING_TOPICS : [];
+      const filtered = list.map((t, idx) => ({ t, idx })).filter(({ t }) => {
+        const cat = (t.category || "").toLowerCase();
+        if (filter === "ug") return cat.includes("ug") || cat.includes("b.sc") || cat.includes("bsc");
+        if (filter === "pg") return cat.includes("pg") || cat.includes("m.sc") || cat.includes("msc");
+        if (filter === "cases") return cat.includes("case");
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="color:var(--muted); grid-column:1/-1;">No topics added in this section yet. Check back soon!</p>`;
+        return;
+      }
+
+      filtered.forEach(({ t, idx }) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <span class="badge">${t.category} • ${t.date}</span>
+          <h2>${t.title}</h2>
+          <p>${t.summary}</p>
+        `;
+        card.onclick = () => openTopic(idx);
+        grid.appendChild(card);
+      });
+    }
+
+    function showPage(page) {
+      home.style.display = "none";
+      reader.style.display = "none";
+      booksPage.style.display = "none";
+      aboutPage.style.display = "none";
+      privacyPage.style.display = "none";
+      disclaimerPage.style.display = "none";
+      mainNav.classList.remove("open");
+
+      if (page === "books") {
+        booksPage.style.display = "block";
+        setActiveNav("btn-books");
+      } else if (page === "about") {
+        aboutPage.style.display = "block";
+        setActiveNav("btn-about");
+      } else if (page === "privacy") {
+        privacyPage.style.display = "block";
+        setActiveNav("btn-privacy");
+      } else if (page === "disclaimer") {
+        disclaimerPage.style.display = "block";
+        setActiveNav("btn-disclaimer");
+      } else {
+        home.style.display = "block";
+        if (page === "ug") {
+          homeHero.style.display = "none";
+          gridHeading.textContent = "UG Nursing Resources";
+          setActiveNav("btn-ug");
+          renderTopics("ug");
+        } else if (page === "pg") {
+          homeHero.style.display = "none";
+          gridHeading.textContent = "PG Nursing Resources";
+          setActiveNav("btn-pg");
+          renderTopics("pg");
+        } else if (page === "cases") {
+          homeHero.style.display = "none";
+          gridHeading.textContent = "Case Studies";
+          setActiveNav("btn-cases");
+          renderTopics("cases");
+        } else {
+          homeHero.style.display = "block";
+          gridHeading.textContent = "Latest Nursing Resources";
+          setActiveNav("btn-home");
+          renderTopics("all");
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openTopic(idx) {
+      const t = NURSING_TOPICS[idx];
+      document.getElementById("reader-meta").textContent = `${t.category} • ${t.date}`;
+      document.getElementById("reader-title").textContent = t.title;
+      document.getElementById("reader-content").innerHTML = t.content;
+      home.style.display = "none";
+      reader.style.display = "block";
+      setActiveNav("btn-cases");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Initial load
+    renderTopics("all");
+
+    // Block right-click & copy shortcuts inside reader
+    reader.addEventListener("contextmenu", e => { e.preventDefault(); showToast(); });
+    reader.addEventListener("copy", e => { e.preventDefault(); showToast(); });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && ["c", "p", "s", "u"].includes(e.key.toLowerCase())) {
+        if (reader.style.display === "block") {
+          e.preventDefault();
+          showToast();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
