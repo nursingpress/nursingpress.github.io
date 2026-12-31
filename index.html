@@ -9,16 +9,16 @@
     crossorigin="anonymous"></script>
   <style>
     :root {
-      --plum: #5D3A58;
-      --plum-dark: #3E243B;
-      --lavender: #D8A7B1;
-      --lavender-light: #F7EEF1;
-      --gold: #C5A059;
-      --gold-light: #F5EBD6;
-      --bg: #FAF6F8;
+      --plum: #1B365D;        /* Sapphire Navy */
+      --plum-dark: #0F223D;   /* Deep Navy */
+      --lavender: #E8C5B8;    /* Soft Rose Blush */
+      --lavender-light: #F6F8FB;
+      --gold: #C98A7A;        /* Rose Gold */
+      --gold-light: #F7E5DF;
+      --bg: #F4F6F9;
       --card: #FFFFFF;
-      --text: #2B1F29;
-      --muted: #665463;
+      --text: #162233;
+      --muted: #4F6075;
     }
     * { box-sizing: border-box; }
     body {
@@ -38,7 +38,7 @@
       top: 0;
       z-index: 100;
       border-bottom: 3px solid var(--gold);
-      box-shadow: 0 2px 12px rgba(62, 36, 59, 0.25);
+      box-shadow: 0 2px 12px rgba(15, 34, 61, 0.25);
     }
     .nav-wrap {
       max-width: 1060px;
@@ -58,8 +58,8 @@
       flex-shrink: 0;
     }
     .brand img {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       object-fit: contain;
       border-radius: 50%;
       background: #fff;
@@ -72,6 +72,14 @@
       line-height: 1.1;
       letter-spacing: 0.5px;
       color: var(--gold-light);
+    }
+    .brand-text span {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--lavender);
+      margin-top: 2px;
     }
 
     /* Menu Buttons */
@@ -94,7 +102,7 @@
     nav button {
       background: transparent;
       border: none;
-      color: #F3E8ED;
+      color: #F0F3F7;
       padding: 0.42rem 0.7rem;
       border-radius: 6px;
       font-size: 0.88rem;
@@ -103,7 +111,7 @@
       transition: background 0.15s ease, color 0.15s ease;
     }
     nav button:hover, nav button.active {
-      background: rgba(216, 167, 177, 0.25);
+      background: rgba(201, 138, 122, 0.25);
       color: var(--gold-light);
     }
 
@@ -117,8 +125,8 @@
       border-radius: 14px;
       padding: 2rem 1rem;
       margin-bottom: 1.5rem;
-      border: 1px solid #E9D6DC;
-      box-shadow: 0 3px 12px rgba(93, 58, 88, 0.06);
+      border: 1px solid #DCE3EC;
+      box-shadow: 0 3px 12px rgba(27, 54, 93, 0.06);
     }
     .hero img {
       width: 170px;
@@ -162,13 +170,13 @@
       border-radius: 10px;
       padding: 1.25rem;
       border-top: 4px solid var(--plum);
-      box-shadow: 0 2px 8px rgba(93, 58, 88, 0.07);
+      box-shadow: 0 2px 8px rgba(27, 54, 93, 0.07);
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
     .card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(93, 58, 88, 0.14);
+      box-shadow: 0 6px 16px rgba(27, 54, 93, 0.14);
       border-top-color: var(--gold);
     }
     .badge {
@@ -191,7 +199,7 @@
       background: var(--card);
       border-radius: 12px;
       padding: 2rem;
-      box-shadow: 0 2px 12px rgba(93, 58, 88, 0.08);
+      box-shadow: 0 2px 12px rgba(27, 54, 93, 0.08);
       border-top: 4px solid var(--gold);
       position: relative;
       overflow: hidden;
@@ -210,7 +218,7 @@
       transform: translate(-50%, -50%) rotate(-30deg);
       font-size: 2.3rem;
       font-weight: 700;
-      color: rgba(93, 58, 88, 0.05);
+      color: rgba(27, 54, 93, 0.05);
       pointer-events: none;
       white-space: nowrap;
     }
@@ -231,11 +239,11 @@
     .back-btn:hover, .cta-btn:hover { background: var(--plum-dark); }
     .cta-btn.gold {
       background: var(--gold);
-      color: var(--plum-dark);
+      color: #fff;
       padding: 0.7rem 1.4rem;
       font-size: 0.95rem;
     }
-    .cta-btn.gold:hover { background: #B08D46; color: #fff; }
+    .cta-btn.gold:hover { background: #B07566; color: #fff; }
 
     .page-box h2 { color: var(--plum); margin-top: 0; }
     .page-box h3 { color: var(--plum-dark); border-bottom: 1.5px solid var(--lavender); padding-bottom: 0.25rem; }
@@ -257,7 +265,7 @@
       height: auto;
       border-radius: 8px;
       border: 2px solid var(--gold);
-      box-shadow: 0 6px 16px rgba(62, 36, 59, 0.2);
+      box-shadow: 0 6px 16px rgba(15, 34, 61, 0.2);
       flex-shrink: 0;
     }
     .book-details { flex: 1; min-width: 250px; }
@@ -277,7 +285,7 @@
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--lavender), var(--plum));
+      background: linear-gradient(135deg, var(--gold), var(--plum));
       color: #fff;
       display: flex;
       align-items: center;
@@ -349,6 +357,7 @@
         <img src="logo.png" alt="NursingPress Logo" />
         <div class="brand-text">
           <h1>NursingPress</h1>
+          <span>Inspire • Research • Excel</span>
         </div>
       </div>
 
