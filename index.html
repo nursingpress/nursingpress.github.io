@@ -257,7 +257,7 @@
     .book-details { flex: 1; min-width: 250px; }
     .book-details h3 { border: none; margin: 0 0 0.4rem; padding: 0; font-size: 1.4rem; color: var(--navy); }
 
-    /* Profile Header */
+    /* Profile Header with Hover Zoom & Copy Protection */
     .profile-header {
       display: flex;
       align-items: center;
@@ -267,16 +267,42 @@
       padding-bottom: 1.25rem;
       border-bottom: 1px solid var(--slate-ice);
     }
-    .avatar-img {
+    .avatar-wrap {
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      object-fit: cover;
-      object-position: center top;
+      overflow: hidden;
       border: 2.5px solid var(--accent);
       box-shadow: 0 3px 10px rgba(15, 34, 61, 0.2);
       flex-shrink: 0;
       background: var(--soft-bg);
+      position: relative;
+      cursor: zoom-in;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform 0.35s ease;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .avatar-wrap:hover {
+      overflow: visible;
+      z-index: 20;
+    }
+    .avatar-wrap:hover .avatar-img {
+      transform: scale(2.2);
+      border-radius: 12px;
+      border: 2.5px solid var(--accent);
+      box-shadow: 0 10px 28px rgba(15, 34, 61, 0.38);
     }
     .avatar {
       width: 78px;
@@ -423,12 +449,16 @@
     <div id="about-page" class="page-box">
       <button class="back-btn" onclick="showPage('home')">← Back to Home</button>
       <div class="profile-header">
-        <img
-          src="profile.jpg"
-          alt="Mrs. V. Sivaranjeni"
-          class="avatar-img"
-          onerror="this.outerHTML='<div class=&quot;avatar&quot;>VS</div>';"
-        />
+        <div class="avatar-wrap" oncontextmenu="return false;" ondragstart="return false;">
+          <img
+            src="profile.jpg"
+            alt="Mrs. V. Sivaranjeni"
+            class="avatar-img"
+            draggable="false"
+            oncontextmenu="return false;"
+            onerror="this.parentElement.outerHTML='<div class=&quot;avatar&quot;>VS</div>';"
+          />
+        </div>
         <div class="profile-info">
           <h2>Mrs. V. Sivaranjeni</h2>
           <p>B.Sc. (N), M.Sc. (N) – Medical Surgical Nursing, MBA • Assistant Professor</p>
