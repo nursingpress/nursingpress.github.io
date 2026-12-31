@@ -1,1 +1,0 @@
-const NURSING_TOPICS = [];
